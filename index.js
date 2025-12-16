@@ -23,8 +23,22 @@ app.post("/shows", async (req, res) => {
 });
 
 app.get("/shows", async (req, res) => {
-    const show = await TVShow.find({});
-    res.json(show);
+    const filter = {};
+
+    if (req.query.genre) {
+        filter.genre = req.query.genre;
+    }
+
+    if (req.query.rating) {
+        filter.rating = { $gt: Number(req.query.rating) };
+    }
+
+    if (req.query.premiere_year) {
+        filter.premiere_year = { $gt: Number(req.query.premiere_year) };
+    }
+
+    const shows = await TVShow.find(filter);
+    res.json(shows);
 });
 
 app.put("/shows/:id", async (req, res) => {
